@@ -1,11 +1,31 @@
 import { biblioteca } from "./clases/Biblioteca";
 
-biblioteca.agregarLibro("El quijote", "Cervantes", "1234");
-biblioteca.agregarLibro("Hábitos Atómicos", "James Clear", "2345");
-const libro = biblioteca.agregarLibro("1984", "Orwell", "1984");
+// ========== Crear libros ==========
+const libro1 = biblioteca.agregarLibro("El Quijote", "Cervantes", "1111");
+const libro2 = biblioteca.agregarLibro("1984", "Orwell", "2222");
 
-biblioteca.registrarSocio(31882, "Lucciano", "Curotto");
-biblioteca.registrarSocio(20321, "Luca", "Giordana");
-biblioteca.registrarSocio(32451, "Samuel", "Olmos");
+// ========== Registrar socios ==========
+const socio1 = biblioteca.registrarSocio(1, "Ana", "Pérez");
+const socio2 = biblioteca.registrarSocio(2, "Juan", "García");
+const socio3 = biblioteca.registrarSocio(3, "Lucía", "Martínez");
 
-console.log(libro.titulo, libro.autor, libro.isbn);
+// ========== Escenario de prueba ==========
+
+// 1. Ana retira "1984"
+biblioteca.retirarLibro(1, "2222");
+
+// 2. Juan intenta reservar "1984"
+biblioteca.reservarLibro(2, "2222");
+
+// 3. Lucía también reserva "1984"
+biblioteca.reservarLibro(3, "2222");
+
+// 4. Ana devuelve "1984"
+biblioteca.devolverLibro(1, "2222");
+
+// 5. Ver notificaciones de Juan y Lucía
+console.log("\n=== Notificaciones de Juan ===");
+console.log(socio2.verNotis());
+
+console.log("\n=== Notificaciones de Lucía ===");
+console.log(socio3.verNotis());

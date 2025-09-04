@@ -9,6 +9,7 @@ type Duracion = number;
 
 export class Socio {
   private prestamos: Prestamo[] = [];
+  private notificaciones: string[] = [];
 
   constructor(
     private _id: number,
@@ -54,5 +55,13 @@ export class Socio {
 
   tienePrestadoLibro(libro: Libro): Prestamo | null {
     return this.prestamos.find((p) => p.libro === libro) ?? null;
+  }
+
+  notificar(mensaje: string){
+    this.notificaciones.push(mensaje);
+  }
+
+  verNotis(): string[]{
+    return this.notificaciones;
   }
 }
